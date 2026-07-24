@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dizcover Bali - Premium Travel Experience</title>
+    <!-- Favicon ditambahkan di sini -->
+    <link rel="icon" type="image/jpeg" href="748812389_18381618520202490_3950684028797149206_n.jpg">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0284c7; /* Ocean Blue */
+            --primary-dark: #0369a1;
+            --accent: #f59e0b; /* Sunset Orange/Gold */
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --gray: #64748b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            background-color: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.3)), 
+                        url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            color: var(--white);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* --- Features Section --- */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 4rem 5%;
+            background: var(--white);
+            margin-top: -50px;
+            position: relative;
+            border-radius: 12px 12px 0 0;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-box h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-box p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* --- Packages Section --- */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+        }
+        
+        .section-header p {
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+
+        .packages {
+            padding: 5rem 5%;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+        }
+
+        .card-img {
+            height: 240px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-desc {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* --- UPDATED: Gallery Marquee Section --- */
+        .gallery-section {
+            padding: 4rem 0;
+            background: var(--light);
+            overflow: hidden; 
+        }
+
+        .gallery-container {
+            display: flex;
+            width: max-content;
+            animation: marquee 40s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } 
+        }
+
+        .gallery-container:hover {
+            animation-play-state: paused;
+        }
+
+        .gallery-item {
+            padding: 0 10px;
+        }
+
+        .gallery-item img {
+            width: 300px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* --- About Us Section --- */
+        .about-section {
+            padding: 6rem 5%;
+            background-color: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            background: var(--light);
+            padding: 4rem 2rem;
+            border-radius: 12px;
+        }
+
+        .contact-item h3 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .contact-item p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .footer-col p, .footer-col a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin-bottom: 0.8rem;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">DizcoverBali</a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#packages">Destinations</a>
+            <a href="#about" class="btn" style="color: white;">About Us</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Explore Bali Beyond the Tourist Trail</h1>
+            <p>Hidden Beaches, Local culture, Autenthic Experiences, and Custom Bali Journeys.</p>
+            <div style="display: flex; gap: 1rem;">
+                <a href="https://wa.me/6282314041257" class="btn">Chat on WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-box">
+            <div class="feature-icon">🌴</div>
+            <h3>Exclusive Destinations</h3>
+            <p>Access to hidden spots rarely known by ordinary tourists.</p>
+        </div>
+        <div class="feature-box">
+            <div class="feature-icon">🚐</div>
+            <h3>Private Transportation</h3>
+            <p>Modern and clean fleet with friendly, experienced drivers.</p>
+        </div>
+        <div class="feature-box">
+            <div class="feature-icon">⭐</div>
+            <h3>Transparent Pricing</h3>
+            <p>No hidden fees. What you see is what you pay.</p>
+        </div>
+    </section>
+
+    <section class="packages" id="packages">
+        <div class="section-header">
+            <h2>Popular Destinations</h2>
+            I’ll help you create the perfect itinerary based on your interests and budget.
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <span class="badge">Best Seller</span>
+                <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=800&q=80" alt="Ubud Tour" class="card-img">
+                <div class="card-body">
+                    <h3 class="card-title">Ubud</h3>
+                    <p class="card-desc">Find inner peace in Bali’s cultural heart.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="badge">Trending</span>
+                <img src="https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?auto=format&fit=crop&w=800&q=80" alt="Nusa Penida" class="card-img">
+                <div class="card-body">
+                    <h3 class="card-title">Nusa Penida</h3>
+                    <p class="card-desc">Discover stunning beaches and dramatic cliffs.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1554481923-a6918bd997bc?auto=format&fit=crop&w=800&q=80" alt="Mount Batur" class="card-img">
+                <div class="card-body">
+                    <h3 class="card-title">Uluwatu</h3>
+                    <p class="card-desc">Enjoy breathtaking sunsets and world-class waves</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auto-scrolling Gallery Section with User Images -->
+    <section class="gallery-section">
+        <div class="section-header" style="margin-bottom: 2rem;">
+            <h2>Moments in Bali</h2>
+        </div>
+        <div class="gallery-container">
+            <div class="gallery-item"><img src="bali1.webp" alt="Bali Moment 1"></div>
+            <div class="gallery-item"><img src="bali2.webp" alt="Bali Moment 2"></div>
+            <div class="gallery-item"><img src="bali3.webp" alt="Bali Moment 3"></div>
+            <div class="gallery-item"><img src="bali4.webp" alt="Bali Moment 4"></div>
+            <div class="gallery-item"><img src="bali5.webp" alt="Bali Moment 5"></div>
+            <div class="gallery-item"><img src="bali6.webp" alt="Bali Moment 6"></div>
+            <div class="gallery-item"><img src="bali7.webp" alt="Bali Moment 7"></div>
+            <div class="gallery-item"><img src="bali8.webp" alt="Bali Moment 8"></div>
+            <div class="gallery-item"><img src="bali9.webp" alt="Bali Moment 9"></div>
+            <div class="gallery-item"><img src="bali10.webp" alt="Bali Moment 10"></div>
+            <div class="gallery-item"><img src="bali11.webp" alt="Bali Moment 11"></div>
+            
+            <div class="gallery-item"><img src="bali1.webp" alt="Bali Moment 1"></div>
+            <div class="gallery-item"><img src="bali2.webp" alt="Bali Moment 2"></div>
+            <div class="gallery-item"><img src="bali3.webp" alt="Bali Moment 3"></div>
+            <div class="gallery-item"><img src="bali4.webp" alt="Bali Moment 4"></div>
+            <div class="gallery-item"><img src="bali5.webp" alt="Bali Moment 5"></div>
+            <div class="gallery-item"><img src="bali6.webp" alt="Bali Moment 6"></div>
+            <div class="gallery-item"><img src="bali7.webp" alt="Bali Moment 7"></div>
+            <div class="gallery-item"><img src="bali8.webp" alt="Bali Moment 8"></div>
+            <div class="gallery-item"><img src="bali9.webp" alt="Bali Moment 9"></div>
+            <div class="gallery-item"><img src="bali10.webp" alt="Bali Moment 10"></div>
+            <div class="gallery-item"><img src="bali11.webp" alt="Bali Moment 11"></div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about-section" id="about">
+        <div class="section-header">
+            <h2>About Us</h2>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <h3>Location</h3>
+                <p>Tukad Batanghari IV no.8a<br>Denpasar Selatan, Bali, Indonesia</p>
+            </div>
+            
+            <div class="contact-item">
+                <h3>Hours</h3>
+                <p>Everyday<br>8am — 6pm</p>
+            </div>
+
+            <div class="contact-item">
+                <h3>Contact</h3>
+                <p>albienugrahanta@gmail.com<br>(+62) 823-140-412-57</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4 style="font-size: 1.5rem; color: var(--accent);">Dizcover<span style="color: white;">Bali</span></h4>
+                <p>Your trusted travel partner to explore the true beauty of Bali with premium service.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#packages">Destinations</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p>📍 Tukad Batanghari IV no.8a, Denpasar</p>
+                <p>📞 (+62) 823-140-412-57</p>
+                <p>✉️ albienugrahanta@gmail.com</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 DizcoverBali. RECNEPS</p>
+        </div>
+    </footer>
+</body>
+</html>
